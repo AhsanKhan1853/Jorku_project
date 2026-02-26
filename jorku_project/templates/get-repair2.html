@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jorku - Book Your Mechanic</title>
+
+    <link rel="stylesheet" href="/static/css/get-repair.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <!-- <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script> -->
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<style>
+    .container { display: flex; }
+    #map { height: 100vh; flex-grow: 1; }
+    #locationSuggestions { list-style-type: none; padding: 0; }
+    #locationSuggestions li { cursor: pointer; padding: 5px; }
+    #locationSuggestions li:hover { background-color: #f0f0f0; }
+</style>
+<body>
+    <nav>
+        <div class="logo">Jorku</div>
+        <ul>
+            <li><a href="#">HOME</a></li>
+            <li><a href="#">DRIVE</a></li>
+            <li><a href="#">LOG IN</a></li>
+            <li><a href="#">PROFILE</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="sidebar">
+            <div class="booking-form">
+                <h2 class="form-header">Book Your Mechanic</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label>Enter your address: </label>
+                        <input type="text" id="location" placeholder="E.g. New York, USA">
+                        <ul id="suggestions"></ul>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="vehicle-issue" placeholder="Enter Your Vehicle Issue" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="select-time" required>
+                            <option value="" disabled selected>Select Time</option>
+                            <option value="now">Now</option>
+                            <option value="3hrs">3 hours later</option>
+                            <option value="tomorrow">Tomorrow</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Search</button>
+                </form>
+            </div>
+        </div>
+        <div id="map" style="width: 100%; height: 600px;"></div>
+
+        <div id="map"></div>
+    </div>
+
+    <div class="mechanics-list">
+        <h3>Nearby Mechanics (within 5km)</h3>
+        <ul id="mechanicsList"></ul>
+    </div>
+
+    <script>
+        navigator.geolocation.getCurrentPosition(function(position) {
+            var lat = position.coords.latitude;
+            var lon = position.coords.longitude;
+        
+            // Send the coordinates to Django backend
+            fetch('/mechanic-shops/', {
+                method: 'POST',
+                body: JSON.stringify({ lat: lat, lon: lon }),
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);  // Mechanic shops data
+            });
+        });
+        </script>
+        
+
+
+
+</body>
+</html>

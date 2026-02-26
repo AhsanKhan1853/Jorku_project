@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!---Coding By CodingLab | www.codinglabweb.com--->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <!--<title>Registration Form in HTML CSS</title>-->
+    <!---Custom CSS File--->
+    <link rel="stylesheet" href="/static/css/serve-register.css" />
+  </head>
+  <body>
+    <section class="container">
+      <header>Mechanic Registration Form</header>
+      <form method="post" class="form" action="{% url 'serve_register' %}">
+        {% csrf_token %}
+        <div class="input-box">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="Enter Your Username" value="{{form.username.value|default_if_none:'' }}" required />
+          {% if form.username.errors %}
+          <div class="error" style="color: red; " >{{ form.username.errors }}</div>
+        {% endif %}
+        </div>
+
+        <div class="column">
+          <div class="input-box">
+            <label>First Name</label>
+            <input type="text" name="first_name" placeholder="Enter First Name"  value="{{form.first_name.value|default_if_none:'' }}" required />
+            {% if form.first_name.errors %}
+          <div class="error" style="color: red; " >{{ form.first_name.errors }}</div>
+        {% endif %}
+          </div>
+          <div class="input-box">
+            <label>Last Name</label>
+            <input type="text" name="last_name" placeholder="Enter Your Last Name" value="{{form.last_name.value|default_if_none:'' }}" required />
+            {% if form.last_name.errors %}
+          <div class="error" style="color: red; " >{{ form.last_name.errors }}</div>
+        {% endif %}
+          </div>
+        </div>
+
+        <div class="column">
+          <div class="input-box">
+            <label>Phone Number</label>
+            <input type="number" name="phone_number" placeholder="Enter phone number" value="{{form.phone_number.value|default_if_none:'' }}" required />
+            {% if form.phone_number.errors %}
+          <div class="error" style="color: red; " >{{ form.phone_number.errors }}</div>
+        {% endif %}
+          </div>
+          <div class="input-box">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter Your Email Address" value="{{form.email.value|default_if_none:'' }}" required />
+            {% if form.email.errors %}
+          <div class="error" style="color: red; " >{{ form.email.errors }}</div>
+        {% endif %}
+          </div>
+        </div>
+        <div class="column">
+            <div class="input-box">
+              <label>Whatsapp Number</label>
+              <input type="number" name="whatsapp_number" placeholder="Enter Whatsapp Number" value="{{form.whatsapp_number.value|default_if_none:'' }}" required />
+              {% if form.whatsapp_number.errors %}
+          <div class="error" style="color: red; " >{{ form.whatsapp_number.errors }}</div>
+        {% endif %}
+            </div>
+            <div class="input-box">
+              <label>Latitude</label>
+              <input type="number" name="latitude" placeholder="Enter Your latitide" value="{{form.latitude.value|default_if_none:'' }}" required />
+              {% if form.longitude.errors %}
+          <div class="error" style="color: red; " >{{ form.latitude.errors }}</div>
+        {% endif %}
+            </div>
+            <div class="input-box">
+              <label>Longitude</label>
+              <input type="number" name="longitude" placeholder="Enter Your Longitude" value="{{form.longitude.value|default_if_none:'' }}" required />
+              {% if form.longitude.errors %}
+          <div class="error" style="color: red; " >{{ form.longitude.errors }}</div>
+        {% endif %}
+            </div>
+          </div>
+        <div class="input-box address">
+          <label>Shop Details</label>
+          <input type="text" name="shop_address" placeholder="Enter Shop address" value="{{form.shop_address.value|default_if_none:'' }}" required />
+          <div class="column">
+            <input type="text" name="shop_name" placeholder="Enter Shop Exact Name" value="{{form.shop_name.value|default_if_none:'' }}" required />
+
+            <select name="mechanic_type" id="mechanic-select-id" style=" position: relative;
+            height: 50px;
+            width: 100%;
+            outline: none;
+            font-size: 1rem;
+            color: #707070;
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 0 15px;">
+                <option value="car-mechanic" {% if form.mechanic_type.value == 'cars-mechanic' %}selected{% endif %}>Cars Mechanic</option>
+                <option value="bikes-mechanic" {% if form.mechanic_type.value == 'bike-mechanic' %}selected{% endif %}>MotorBikes Mechanic</option>
+            </select>
+          </div>
+          <div class="column">
+            <input type="number" name="work_time" placeholder="Enter your Working time in hrs" value="{{form.work_time.value|default_if_none:'' }}" required />
+           
+          </div>
+        </div>
+        <button>Submit</button>
+      </form>
+    </section>
+  </body>
+</html>

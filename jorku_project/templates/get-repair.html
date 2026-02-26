@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jorku - Book Your Mechanic</title>
+
+<link rel="stylesheet" href="/static/css/get-repair.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+  rel="stylesheet">
+<link
+  href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+  rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+ <!-- import from here map tutorial -->
+ <!-- <link rel="stylesheet" type="text/css" href="https://js.api.here.com/v3/3.1/mapsjs-ui.css"/>
+ <script type="text/javascript" 
+     src="https://js.api.here.com/v3/3.1/mapsjs-core.js"></script>
+ <script type="text/javascript" 
+     src="https://js.api.here.com/v3/3.1/mapsjs-service.js"></script>
+ <script type="text/javascript" 
+     src="https://js.api.here.com/v3/3.1/mapsjs-ui.js"></script>
+ <script type="text/javascript" 
+     src="https://js.api.here.com/v3/3.1/mapsjs-mapevents.js"></script> -->
+ <!-- /import from here map tutorial -->
+
+ 
+ <script 
+ src="https://code.jquery.com/jquery-3.5.1.min.js" 
+ integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" 
+ crossorigin="anonymous"></script>
+
+</head>
+<style>
+    .container { display: flex; }
+   
+    #map { height: 100vh; flex-grow: 1; }
+    #locationSuggestions { list-style-type: none; padding: 0; }
+    #locationSuggestions li { cursor: pointer; padding: 5px; }
+    #locationSuggestions li:hover { background-color: #f0f0f0; }
+
+    
+</style>
+<body>
+    <nav>
+        <div class="logo">Jorku</div>
+        <ul>
+            <li><a href="#">HOME</a></li>
+            <li><a href="#">DRIVE</a></li>
+            <li><a href="#">LOG IN</a></li>
+            <li><a href="#">PROFILE</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="sidebar">
+          <div class="booking-form">
+            <h2 class="form-header">Book Your Mechanic</h2>
+            <form method="post" enctype="multipart/form-data" action="{% url 'mechanic_booking' %}" >
+            {% csrf_token %}
+                <div class="form-group">
+                    <label class="form-title">Enter your address: </label>
+                    <div class="input-form">
+                        <div class="drop-down">
+                            <span class="input-location">
+                                <input type="text" name="address" id="input-location" 
+                                    placeholder="Eg. Ho Chi Minh, Vietnam.">
+                            </span>
+
+                            <ul class="list">
+                                <li class="item">Address 1</li>
+                                <li class="item">Address 2</li>
+                                <li class="item">Address 3</li>
+                                <li class="item">Address 4</li>
+                                <li class="item">Address 5</li>
+                                <li class="item">Address 6</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="vehicle-issue" name="vehicle-issue" class="form-control" placeholder="Enter Your Vehicle Issue" required>
+                </div>
+                <div class="form-group">
+                    <select id="select-time" name="select-time" class="form-control" required>
+                        <option value="" disabled selected>Select Time</option>
+                        <option value="now">Now</option>
+                        <option value="3hrs">3 hours later</option>
+                        <option value="tomorrow">Tomorrow</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Search</button>
+            </form>
+            
+          </div>
+        </div>
+        <!-- <div class="map-container">
+          <iframe id="map" src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d12094.57348593182!2d-74.00599512526003!3d40.71277565783308!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1629768267584!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    
+          <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC-XuvyJagGjNgZ6TRDP90pZPLySn92VvM&libraries=places"></script> -->
+            <!-- <img src="/static/images/landingpage2.jpg" alt="Map placeholder" class="map-placeholder">  -->
+    </div>
+    <div id="mechanicsList"></div>
+        </div>
+        <div id="map"></div>
+    </div>
+
+    
+    <div class="mechanics-list">
+        <h3>Nearby Mechanics (within 5km)</h3>
+        <ul>
+        {% for mechanic in mechanics %}
+            <li>{{ mechanic.name }} - {{ mechanic.distance }} km</li>
+        {% empty %}
+            <li>No mechanics found within 5km.</li>
+        {% endfor %}
+        </ul>
+    </div>
+
+    <div style="width: 640px; height: 480px" id="mapContainer"></div>
+
+    <script src="https://js.api.here.com/v3/3.1/mapsjs-core.js"
+  type="text/javascript" charset="utf-8"></script>
+<script src="https://js.api.here.com/v3/3.1/mapsjs-service.js"
+  type="text/javascript" charset="utf-8">
+var platform = new H.service.Platform({
+  'apikey': '{YOUR_API_KEY}'
+});
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Here Maps Show
+    <script>
+        $(function () {
+            const apikey = 'PGAblrD6VzIKVI6r6qoiazVcvjgSfcS4hwpJKPGvhEU';
+            
+            var platform = new H.service.Platform({
+                apikey: apikey
+            });
+
+            var defaultLayers = platform.createDefaultLayers();
+            var map = new H.Map(document.getElementById('container'),
+                defaultLayers.vector.normal.map,
+                {
+                    // center: { lat: 10.762622, lng: 106.660172 },
+                    center: { lat: 14.058324, lng: 108.277199 },
+                    zoom: 6,
+                    // pixelRatio: window.devicePixelRatio || 1
+                }
+            );
+            window.addEventListener('resize', () => map.getViewPort().resize());
+            var behavior = new H.mapevents.Behavior(new H.mapevents.MapEvents(map));
+
+            // Create the default UI components
+            var ui = H.ui.UI.createDefault(map, defaultLayers);
+
+            // Handle convert address to geo
+            $('#input-submit').click(function () {
+                console.log('Function is active!');
+
+                var keyword = $('#input-location').val();                
+                const apiURL = `https://geocode.search.hereapi.com/v1/geocode?q=${keyword}&apiKey=${apikey}`;
+
+                function sendRequest(keyword, async = false) {
+                    var response = '';
+                    
+                    var ajaxAsync = $.get({
+                        url: apiURL,
+                        async: async,
+                        success: function(result) {
+                            response = result;
+                        }
+                    });
+                    if (async)
+                        return ajaxAsync;
+                    return response
+                }
+
+                function handleResponse(res) {
+                    console.log(res.items.length);
+                    if (res.items.length == undefined || res.items.length == 0) {
+                        return {
+                            'message': 'Address not found!',
+                            'status': false,
+                        }
+                    } else {
+                        var rs = res.items[0].position;
+                        var title = res.items[0].title;
+                        var lat = rs.lat;
+                        var lng = rs.lng;
+                    }
+
+                    return {
+                        'title': title,
+                        'lat': lat,
+                        'lng': lng,
+                    }
+                }
+                var res = sendRequest(keyword, false);
+                var rs = handleResponse(res);
+                console.log(rs);
+            });
+
+            
+        })
+    </script>
+
+ -->
+
+
+
+
+
+
+
+
+
+
+<!--     
+    <script src="https://js.api.here.com/v3/3.1/mapsjs-core.js"></script>
+    <script src="https://js.api.here.com/v3/3.1/mapsjs-service.js"></script>
+    <script src="https://js.api.here.com/v3/3.1/mapsjs-ui.js"></script>
+    <script src="https://js.api.here.com/v3/3.1/mapsjs-mapevents.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://js.api.here.com/v3/3.1/mapsjs-ui.css" />
+    <script>
+         var platform = new H.service.Platform({
+            'apikey': '{{ HERE_API_KEY }}'
+        });
+
+        var defaultLayers = platform.createDefaultLayers();
+
+        var map = new H.Map(
+            document.getElementById('map'),
+            defaultLayers.vector.normal.map,
+            {
+                zoom: 2,
+                center: { lat: 0, lng: 0 }
+            }
+        );
+
+        var ui = H.ui.UI.createDefault(map, defaultLayers);
+        var mapEvents = new H.mapevents.MapEvents(map);
+        var behavior = new H.mapevents.Behavior(mapEvents);
+
+        var locationInput = document.getElementById('current-location');
+        var suggestionsList = document.getElementById('locationSuggestions');
+        
+        
+    locationInput.addEventListener('input', function() {
+        if (this.value.length > 0) {
+            var url = `/autosuggest/?query=${this.value}&at=${map.getCenter().lat},${map.getCenter().lng}`;
+            fetch(url)
+                .then(response => response.json())
+                .then(data => displaySuggestions(data.items));
+        } else {
+            suggestionsList.innerHTML = '';
+        }
+    });
+        function displaySuggestions(items) {
+            suggestionsList.innerHTML = '';
+            items.forEach(function(item) {
+                var li = document.createElement('li');
+                li.textContent = item.title;
+                li.addEventListener('click', function() {
+                    locationInput.value = item.title;
+                    suggestionsList.innerHTML = '';
+                    map.setCenter({lat: item.position.lat, lng: item.position.lng});
+                    map.setZoom(14);
+                });
+                suggestionsList.appendChild(li);
+            });
+        }
+        function geocodeAndZoom(address) {
+            var geocoder = platform.getGeocodingService();
+            geocoder.geocode({ searchText: address }, function(result) {
+                var location = result.Response.View[0].Result[0].Location.DisplayPosition;
+                map.setCenter({lat: location.Latitude, lng: location.Longitude});
+                map.setZoom(14);
+            }, alert);
+        }
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var location = document.getElementById('current_location').value;
+            var issue = document.getElementById('vehicle_issue').value;
+            var time = document.getElementById('select_time').value;
+
+            // Send AJAX request to backend
+            fetch('{% url "mechanic_booking" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({
+                    current_location: location,
+                    vehicle_issue: issue,
+                    select_time: time
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Clear existing markers
+                map.removeObjects(map.getObjects());
+
+                // Add user location marker
+                var userMarker = new H.map.Marker({lat: data.latitude, lng: data.longitude});
+                map.addObject(userMarker);
+
+                // Add mechanic markers and update list
+                var mechanicsList = document.getElementById('mechanicsList');
+                mechanicsList.innerHTML = '<h3>Nearby Mechanics:</h3>';
+                data.mechanics.forEach(function(mechanic) {
+                    var mechanicMarker = new H.map.Marker({lat: mechanic.lat, lng: mechanic.lng});
+                    map.addObject(mechanicMarker);
+
+                    var listItem = document.createElement('p');
+                    listItem.textContent = `${mechanic.name} - ${mechanic.distance} km`;
+                    mechanicsList.appendChild(listItem);
+                });
+
+                // Center and zoom map to fit all markers
+                map.getViewModel().setLookAtData({
+                    bounds: map.getObjects().reduce(function (bbox, object) {
+                        return bbox.mergeLatLngBounds(object.getBoundingBox());
+                    }, map.getBoundingBox())
+                });
+            });
+        });
+    </script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    var typingTimer;
+    var doneTypingInterval = 300;  // wait time in milliseconds
+
+    $('#location-input').on('input', function() {
+        clearTimeout(typingTimer);
+        if ($('#location-input').val()) {
+            typingTimer = setTimeout(doneTyping, doneTypingInterval);
+        }
+    });
+
+    function doneTyping() {
+        var query = $('#location-input').val();
+        $.ajax({
+            url: '/get_autosuggest/',  // Update this URL to match your Django URL configuration
+            data: {
+                'query': query,
+                'at': '0,0'  // Replace with actual lat,lng if available
+            },
+            dataType: 'json',
+            success: function(data) {
+                var suggestions = data.items.map(item => item.title);
+                $('#suggestions').empty();
+                suggestions.forEach(function(suggestion) {
+                    $('#suggestions').append('<option>' + suggestion + '</option>');
+                });
+            }
+        });
+    }
+});
+
+$.ajaxSetup({
+    beforeSend: function(xhr, settings) {
+        if (!this.crossDomain) {
+            xhr.setRequestHeader("X-CSRFToken", "{{ csrf_token }}");
+        }
+    }
+});
+</script> -->
+</body>
+</html>

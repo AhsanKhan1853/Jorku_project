@@ -1,0 +1,84 @@
+{% load static %}
+{% load socialaccount %}
+
+<!DOCTYPE html>
+<!-- Coding By CodingNepal - codingnepalweb.com -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Registration | Jorku </title> 
+    <link rel="stylesheet" href="{% static 'css/user-register.css' %}">
+
+    <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
+   </head>
+<body>
+  <div class="wrapper">
+    <h2>Registration</h2>
+    <form method="post" >
+      {% csrf_token %}
+      <!-- {{form.as_p}} -->
+      <div class="input-box">
+        <input type="text" name="first_name" placeholder="Enter your Name" value="{{form.first_name.value|default_if_none:'' }}" required>
+        {% if form.first_name.errors %}
+          <div class="error" style="color: red; position: relative; top: -17px;">{{ form.first_name.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="input-box">
+        <input type="text" name="username" placeholder="Enter your Username" value="{{form.username.value|default_if_none:'' }}" required>
+        {% if form.username.errors %}
+          <div class="error" style="color: red; position: relative; top: -17px;">{{ form.username.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="input-box">
+        <input type="number" name="phone_number" placeholder="Enter Your Active Phone Number" value="{{form.phone_number.value|default_if_none:'' }}" required>
+        {% if form.phone_number.errors %}
+          <div class="error" style="color: red; position: relative; top: -17px;">{{ form.phone_number.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="input-box">
+        <input type="number" name="whatsapp_number" placeholder="Enter Your Active Whatsapp Number" value="{{form.whatsapp_number.value|default_if_none:'' }}" required>
+        {% if form.whatsapp_number.errors %}
+          <div class="error" style="color:  red; position: relative; top: -17px;">{{ form.whatsapp_number.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="input-box">
+        <input type="email" name="email" placeholder="Enter Your Email Address" value="{{form.email.value|default_if_none:'' }}" required>
+        {% if form.email.errors %}
+          <div class="error" style="color: red; position: relative; top: -17px;">{{ form.email.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="input-box">
+        <input type="password" name="password1" placeholder="Enter Your Password" value="{{form.password1.value|default_if_none:'' }}" required>
+        {% if form.password1.errors %}
+          <div class="error" style="color: red;">{{ form.password1.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="input-box">
+        <input type="password" name="password2" placeholder="Confirm Your Password" value="{{form.password2.value|default_if_none:'' }}" required>
+        {% if form.password2.errors %}
+          <div class="error" style="color: red;">{{ form.password2.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="input-box button">
+        <input type="Submit" value="Register Now">
+      </div>
+
+      
+      <div class="line"></div>
+
+      <!-- <p>Or sign in with Google:</p> -->
+      <div class="media-options">
+        <a href="{% provider_login_url 'google' %}?next=/" class="field google">
+            <img src="{% static 'images/google1.png' %}" alt="" class="google-img">
+            <span>Login with Google</span>
+        </a>
+    </div>
+        <h3>Already have an account? <a href="#">Login now</a></h3>
+      </div>
+    </form>
+  
+  </div>
+</body>
+</html>

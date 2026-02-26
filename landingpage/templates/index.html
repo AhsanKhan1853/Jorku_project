@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixandGo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/indexfirst.css">
+    <link rel="stylesheet" href="/static/css/index_responsive.css">
+</head>
+<style>
+    #message-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .message {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 5px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: opacity 0.5s, transform 0.5s;
+    }
+    .message.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+<body>
+   
+    <header class="header">
+        <div class="nav-left">
+            <div class="logo">FixandGo</div>
+            <nav>
+                <a href="#">Book a Mechanic</a>
+                <a href="{% url 'serve_register' %}">Be a Mechanic</a>
+                <a href="#">About Us</a>
+            </nav>
+        </div>
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+            <a href="{% url 'user_logout' %}">Log Out</a>
+            <a href="{% url 'profile' %}">
+                <img src="{{user.profile.image.url}}" alt="" style="width: 63px; height: 58px;" >
+            </a>
+            </div>
+            {% else %}
+            <a href="{% url 'user_login' %}">Log in</a>
+            <a href="{% url 'user_register' %}">SignUp</a>
+            {% endif %}
+        </div>
+    </header>
+    <main class="container">
+        <div class="left-section">
+            <div class="headline">
+                Book a Mechanic <br> in a Second. Save <br> Your Precious Time.
+            </div>
+            <div class="subtext">
+                Book a Mechanic, Save Time and Enjoy
+            </div>
+            <div class="input-group">
+                <input type="text" placeholder="Enter Your Issue">
+                <input type="text" placeholder="Enter Your Location">
+            </div>
+            <div class="cta">
+                <button type="submit" class="btn">Search for Mechanics</button>
+            </div>
+        </div>
+        <div class="right-section">
+            <img src="/static/images/mainpic.jpg" alt="Mechanic working on a car">
+        </div>
+    </main>
+    <div class="section">
+        <img src="/static/images/landingpage1.jpg" alt="Car repair scene">
+        <div class="section-text">
+            <div class="section-headline">
+                Fix Where You <br> Choose, Earn When <br> You Move
+            </div>
+            <div class="section-subtext">
+                Stuck on the side of the road with a stubborn engine or a flat tire? <br> Don't let vehicle troubles derail your day. With FixandGo,<br> help is just a tap away.
+            </div>
+            <div class="section-cta">
+                <a href="{% url 'serve_register' %}" class="section-btn" style="text-decoration: none;">Get Started</a>
+                <a href="{% url 'user_login' %}"  id="login-link">Already have an account? Login</a>
+            </div>
+        </div>
+    </div>
+    
+<div class="section-b">
+    <div class="content">
+        <h1>Stuck no more,<br>help at your door<br>with FixandGo</h1>
+        <p>Vehicle troubles can strike anywhere, but with FixandGo, you're never truly stuck. Our skilled mechanics come directly to you, turning roadside despair into swift repairs.</p>
+        <div class="buttons">
+            <a href="#" class="btn btn-primary" style="text-decoration: none;">Get Started</a>
+            <button  class="btn btn-secondary">Check out our Solutions</button>
+        </div>
+    </div>
+    <div class="image-container">
+        <img src="/static/images/landingpage2.jpg" alt="Mechanic working on a car">
+    </div>
+</div>
+
+
+<div class="fixandgo-roadside-rescue">
+    <div class="fixandgo-roadside-rescue__image-container">
+        <img class="fixandgo-roadside-rescue__image" src="/static/images/landingpage3.jpg" alt="Person crouching next to a car at night with emergency lights">
+    </div>
+    <div class="fixandgo-roadside-rescue__content">
+        <h2 class="fixandgo-roadside-rescue__title">Roadside rescues,<br> anytime you <br> choose</h2>
+        <p class="fixandgo-roadside-rescue__description">With FixandGo you can get help 24/7. Anytime when you stuck brand you need any help related to vehicles, you are just one click away. we will be available in app soon.</p>
+        <a href="#" class="fixandgo-roadside-rescue__cta-button">Get Started</a>
+    </div>
+
+   
+</div>
+<div class="feedback">
+    <h1>Give your honest feedback <br> so that we can help you better</h1>
+    <form action="{% url 'home' %}" method="post" class="feedback-form">
+        
+        {% csrf_token %}
+       <div class="feedback-box">
+        <div class="wave-group">
+            <input name="feedback" required="" type="text" class="input">
+            <span class="bar"></span>
+            <label class="label">
+              <span class="label-char" style="--index: 0">F</span>
+              <span class="label-char" style="--index: 1">e</span>
+              <span class="label-char" style="--index: 2">e</span>
+              <span class="label-char" style="--index: 3">d</span>
+              <span class="label-char" style="--index: 4">b</span>
+              <span class="label-char" style="--index: 5">a</span>
+              <span class="label-char" style="--index: 6">c</span>
+              <span class="label-char" style="--index: 7">k</span>
+
+            </label>
+          </div>
+        </div>
+          <div class="feedback-btn">
+
+              <button class="fb-btn">
+                Send Feedback
+            </button>
+          </div>
+    </form>
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">FixandGo</div>
+        <div class="help-center">Visit Help Center</div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our offerings</a></li>
+                    <li><a href="#">blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="#">Repair Your Car</a></li>
+                    <li><a href="#">Serve People as Mechanic</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Follow</h3>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">X (Twitter)</a></li>
+                    <li><a href="#">Linkedin</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Describe Your Issues</h3>
+                <p class="phone-number">+92 311 904 2553</p>
+            </div>
+            <!-- <div class="footer-column">
+                <h3>Subscribe</h3>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Email address">
+                    <button type="submit">→</button>
+                </form>
+                <p>Hello, we are ABC, trying to make an effort to put the right people for you to get the best results. Just insight</p>
+                <div class="social-icons">
+                    <a href="#"><img src="/api/placeholder/20/20" alt="LinkedIn"></a>
+                    <a href="#"><img src="/api/placeholder/20/20" alt="Facebook"></a>
+                    <a href="#"><img src="/api/placeholder/20/20" alt="Twitter"></a>
+                </div>
+            </div> -->
+            <div class="subscribe">
+                <h2 class="subscribe__title">Let's keep in touch</h2>
+                <p class="subscribe__copy">Subscribe to keep up with fresh news and exciting updates. We promise not to spam you!</p>
+                <div class="form">
+                    <input type="email" class="form__email" placeholder="Enter your email address" />
+                    <button class="form__button">Send</button>
+                </div>
+                <div class="notice">
+                    <input type="checkbox">
+                    <span class="notice__copy">I agree to my email address being stored and uses to recieve monthly newsletter.</span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">© 2024 FixandGo. All rights reserved.</div>
+    </div>
+</footer>
+<div id="message-container">
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const messages = document.querySelectorAll('.message');
+        messages.forEach(message => {
+            // Show the message
+            setTimeout(() => message.classList.add('show'), 300);
+            
+            // Hide the message after 3 seconds
+            setTimeout(() => {
+                message.classList.remove('show');
+                setTimeout(() => message.remove(), 500);
+            }, 5000);
+        });
+    });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginLink = document.getElementById('login-link');
+        if (loginLink) {
+            loginLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                fetch(this.href, {
+                    method: 'GET',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'error') {
+                        // Display the message without redirecting
+                        showMessage(data.message);
+                    } else {
+                        // If it's not an error, navigate to the login page
+                        window.location.href = this.href;
+                    }
+                });
+            });
+        }
+    
+        function showMessage(message) {
+            const messageContainer = document.createElement('div');
+            messageContainer.textContent = message;
+            messageContainer.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #f8d7da;
+                color: #721c24;
+                padding: 10px 20px;
+                border-radius: 5px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                z-index: 1000;
+            `;
+            document.body.appendChild(messageContainer);
+    
+            // Remove the message after 3 seconds
+            setTimeout(() => {
+                messageContainer.remove();
+            }, 4000);
+        }
+    });
+    </script>
+</body>
+</html>
